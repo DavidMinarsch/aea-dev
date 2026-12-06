@@ -1,48 +1,40 @@
 # aea-dev
-A repo for aea.dev site
 
-## Development:
+Source for the [aea.dev](https://aea.dev) website.
 
-``` bash
-hugo server -D
+The site is a [Gatsby](https://www.gatsbyjs.com/) app and lives in [`web/`](./web).
+It is deployed to GitHub Pages (the `gh-pages` branch serves `aea.dev`).
+
+> Note: this repo previously also contained an older, unused Hugo site at the
+> root. It was never the deployed site and has been removed; the live site has
+> always been the Gatsby app in `web/`.
+
+## Requirements
+
+- Node.js 18+ and npm
+
+## Develop
+
+```bash
+cd web
+npm install
+npm run develop   # http://localhost:8000
 ```
-
-The gif is produced using these tools:
-
-- https://github.com/asciinema/asciinema
-- https://github.com/asciinema/asciicast2gif
-
-For diagrams use:
-
-- https://gist.github.com/rodneyrehm/40e7946c0cff68a31cea
-
-Colours:
-
-- 1E2449
-- 6ABCD4
-- 00A3CE
-- 167FBC
-- 2C5996
 
 ## Build
 
-``` bash
-HUGO_ENV="production hugo --gc --minify" hugo server
+```bash
+cd web
+npm run build     # outputs to web/public
 ```
 
-## Deployment:
+## Deploy
 
-``` bash
-chmod +x deploy.sh
-./deploy.sh
+Builds and publishes `web/public` to the `gh-pages` branch:
+
+```bash
+cd web
+npm run deploy
 ```
 
-
-## List of dev tools:
-
-- https://devhints.io (cheatsheets)
-- https://carbon.now.sh (create images of code)
-- https://jsonlint.com (as it says)
-- https://jsonlint.com (as it says)
-- https://www.diffchecker.com (compare two files)
-
+The custom domain is kept via `web/static/CNAME`.
