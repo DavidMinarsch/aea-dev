@@ -13,13 +13,11 @@ import {
 
 import SEO from "../components/seo"
 
+import { StaticImage } from "gatsby-plugin-image"
+
 import fetchLogo from "../images/fetch-logo.png"
 import centralityLogo from "../images/centrality-logo.svg"
 import heroBackground from "../images/hero-background.png"
-import whatIsAEAImage from "../images/what-is-aea.jpg"
-import research1Image from "../images/research-1.jpg"
-import research2Image from "../images/research-2.jpg"
-import research3Image from "../images/research-3.jpg"
 
 import { FaTwitter } from "react-icons/fa"
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query"
@@ -82,7 +80,12 @@ const IndexPage = () => (
               other useful tasks for their owner.
             </Text>
             <Center h="100%" w={400}>
-              <img src={whatIsAEAImage} alt="What are AEAs?" />
+              <StaticImage
+                src="../images/what-is-aea.jpg"
+                alt="Illustration explaining Autonomous Economic Agents"
+                width={400}
+                placeholder="blurred"
+              />
             </Center>
           </SimpleGrid>
         </Box>
@@ -137,7 +140,12 @@ const IndexPage = () => (
         px={6}
       >
         <Center h="100%">
-          <img src={research3Image} alt="AEA Research 3" />
+          <StaticImage
+            src="../images/research-3.jpg"
+            alt="Peer-to-peer Autonomous Agent Communication Network paper"
+            width={700}
+            placeholder="blurred"
+          />
         </Center>
         <Box>
           <Heading mb={3}>
@@ -212,7 +220,12 @@ const IndexPage = () => (
           </Button>
         </Box>
         <Center h="100%">
-          <img src={research2Image} alt="AEA Research 2" />
+          <StaticImage
+            src="../images/research-2.jpg"
+            alt="Trading Agent Competition with Autonomous Economic Agents paper"
+            width={700}
+            placeholder="blurred"
+          />
         </Center>
       </SimpleGrid>
       <SimpleGrid
@@ -224,7 +237,12 @@ const IndexPage = () => (
         px={6}
       >
         <Center h="100%">
-          <img src={research1Image} alt="AEA Research 1" />
+          <StaticImage
+            src="../images/research-1.jpg"
+            alt="Autonomous Economic Agents as a Second Layer Technology for Blockchains paper"
+            width={700}
+            placeholder="blurred"
+          />
         </Center>
         <Box>
           <Heading mb={3}>
