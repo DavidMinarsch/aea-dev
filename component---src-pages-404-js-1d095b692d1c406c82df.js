@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkaea_web=self.webpackChunkaea_web||[]).push([[125],{3331:function(e,t,a){a.r(t);var n=a(5353),l=a(1052),u=a(6540),s=a(2269);t.default=()=>u.createElement(u.Fragment,null,u.createElement(s.A,{title:"404: Not found"}),u.createElement(n.D,null,"404: Not Found"),u.createElement(l.E,{fontSize:"xl",my:5},"You just hit a route that doesn't exist... the sadness."))}}]);
+//# sourceMappingURL=component---src-pages-404-js-1d095b692d1c406c82df.js.map
