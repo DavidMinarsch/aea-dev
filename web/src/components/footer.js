@@ -18,8 +18,8 @@ const Footer = () => (
         </Flex>
       </Box>
       <HStack spacing={6}>
-        <Link isExternal href="https://twitter.com/aea_dev"><FaTwitter /></Link>
-        <Link isExternal href="https://github.com/valory-xyz/open-aea"><FaGithub /></Link>
+        <Link isExternal href="https://twitter.com/aea_dev" aria-label="AEA on Twitter"><FaTwitter /></Link>
+        <Link isExternal href="https://github.com/valory-xyz/open-aea" aria-label="open-aea on GitHub"><FaGithub /></Link>
           <Link
             as={GatsbyLink}
             to="/"
