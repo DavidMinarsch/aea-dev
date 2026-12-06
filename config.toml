@@ -1,5 +1,5 @@
 baseURL = "https://aea.dev"
-locale = "en-us"
+languageCode = "en-us"
 title = "AEA.dev"
 themesDir = "themes"
 theme = "hugo-whisper-theme"
@@ -38,10 +38,10 @@ summaryLength = 30
     meta_og_title = "AEA.dev"
     meta_og_type = "website"
     meta_og_url = "https://aea.dev"
-    meta_og_image = "https://aea.dev/images/logo.svg"
+    meta_og_image = ""
     meta_og_description = "AEA.dev is a site for developers and researchers working with the AEA framework."
     meta_twitter_card = "summary"
-    meta_twitter_site = "@aea_dev"
+    meta_twitter_site = "@david_enim"
     meta_twitter_creator = "@david_enim"
 
   [params.logo]
