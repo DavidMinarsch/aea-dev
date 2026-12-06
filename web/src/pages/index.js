@@ -107,11 +107,11 @@ const IndexPage = () => (
               spacing={10}
               alignItems="center"
             >
-              <Link isExternal href="https://fetch.ai">
-                <Image src={fetchLogo} w={300} />
+              <Link isExternal href="https://fetch.ai" aria-label="Fetch.ai">
+                <Image src={fetchLogo} alt="Fetch.ai" w={300} />
               </Link>
-              <Link isExternal href="https://centralitylabs.com">
-                <Image src={centralityLogo} w={300} />
+              <Link isExternal href="https://centralitylabs.com" aria-label="Centrality Labs">
+                <Image src={centralityLogo} alt="Centrality Labs" w={300} />
               </Link>
             </SimpleGrid>
           </Center>
