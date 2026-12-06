@@ -37,16 +37,16 @@ Fortunately, at Fetch.ai my colleagues Ali Hosseini and Marco Favorito were equa
 
 The framework is based around the concept of [asynchronous message passing](https://en.wikipedia.org/wiki/Message_passing) and uses an [actor](https://en.wikipedia.org/wiki/Actor_model)-like design paradigm. Messages are the primary means of communication between framework components as well as agents. That is, [messages - unlike events - are directed](https://www.lightbend.com/blog/reactive-manifesto-20) towards a recipient and that recipient can be external or internal to the agent.
 
-The [framework](https://docs.fetch.ai/aea/diagram/) aims to allow for modularity and reuse. As such it defines four core components which make up an agent:
+The [framework](https://stack.olas.network/open-aea/diagram/) aims to allow for modularity and reuse. As such it defines four core components which make up an agent:
 
-- [skills](https://docs.fetch.ai/aea/skill/): are the core focus of the framework's extensibility as they implement business logic to deliver economic value for the AEA and its owner. Skills are treated like black boxes by the framework and can contain simple conditional logic or advanced reinforcement learning algorithms, for instance.
-- [connections](https://docs.fetch.ai/aea/connection/): wrap an [SDK](https://en.wikipedia.org/wiki/Software_development_kit) or [API](https://en.wikipedia.org/wiki/API) and provide an interface to network, ledgers and other services. Where necessary, a connection is responsible for translating between the framework specific protocols and the external service or third-party protocol (e.g. [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol)).
-- [protocols](https://docs.fetch.ai/aea/protocol/): define agent-to-agent as well as component-to-component interactions within agents. As such, they include messages, which define the representation, serialization logic, which define how a message is encoded for transport; and, dialogues, which define rules over message sequences for a given protocol.
-- [contracts](https://docs.fetch.ai/aea/contract/): wrap (access to) smart contracts for Fetch.ai and third-party decentralized ledgers. In particular, they provide wrappers around the API or [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) of a smart contract and its byte code.
+- [skills](https://stack.olas.network/open-aea/skill/): are the core focus of the framework's extensibility as they implement business logic to deliver economic value for the AEA and its owner. Skills are treated like black boxes by the framework and can contain simple conditional logic or advanced reinforcement learning algorithms, for instance.
+- [connections](https://stack.olas.network/open-aea/connection/): wrap an [SDK](https://en.wikipedia.org/wiki/Software_development_kit) or [API](https://en.wikipedia.org/wiki/API) and provide an interface to network, ledgers and other services. Where necessary, a connection is responsible for translating between the framework specific protocols and the external service or third-party protocol (e.g. [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol)).
+- [protocols](https://stack.olas.network/open-aea/protocol/): define agent-to-agent as well as component-to-component interactions within agents. As such, they include messages, which define the representation, serialization logic, which define how a message is encoded for transport; and, dialogues, which define rules over message sequences for a given protocol.
+- [contracts](https://stack.olas.network/open-aea/contract/): wrap (access to) smart contracts for Fetch.ai and third-party decentralized ledgers. In particular, they provide wrappers around the API or [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) of a smart contract and its byte code.
 
-The developer develops some packages or reuses those packages developed by others and then places them in context to each other in an AEA. The framework then calls the code in the packages. Unlike in libraries, it is the framework that runs and calls the code by making use of inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control).
+The developer develops some packages or reuses those packages developed by others and then places them in context to each other in an AEA. The framework then calls the code in the packages. Unlike in libraries, it is the framework that runs and calls the code by making use of [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control).
 
-Currently, the framework is [implemented](https://github.com/fetchai/agents-aea/) in the Python programming language. However, implementation in other languages is feasible too and importantly, it is fully interoperable with any language stack provided the protocols are implemented correctly. A demonstration of such interoperability with a simple agent implemented in Golang is provided [here](https://github.com/fetchai/agents-aea/tree/main/libs/go/aealite).
+Currently, the framework is [implemented](https://github.com/valory-xyz/open-aea) in the Python programming language. However, implementation in other languages is feasible too and importantly, it is fully interoperable with any language stack provided the protocols are implemented correctly. A demonstration of such interoperability with a simple agent implemented in Golang is provided [here](https://github.com/valory-xyz/open-aea/tree/main/libs/go/aealite).
 
 Together, these four components can be utilized to establish [interaction protocols](https://en.wikipedia.org/wiki/Interaction_protocol) between entities.
 
@@ -58,7 +58,7 @@ In its design, the framework makes no assumptions about the [type of agents](htt
 
 Agent frameworks and multi-agent systems (MAS) have only found limited real-world applications despite being developed in the research community for multiple decades ([1](http://jasss.soc.surrey.ac.uk/18/1/11.html), [2](https://www.researchgate.net/publication/298411597_Introduction_to_the_Special_Issue_Ten_Years_of_Autonomous_Agents_and_Multiagent_Systems)). We hope that the AEA framework will see adoption in and contributions from the wider MAS community.
 
-We have written a number of [research papers](https://aea.dev/#research) to present our work to the wider MAS community. Furthermore, we were also fortunate to gain the advice from eminent researchers in the space including [Michael Wooldridge](https://www.ox.ac.uk/news-and-events/find-an-expert/professor-michael-wooldridge) and [Anisoara Calinescu](https://www.cs.ox.ac.uk/people/ani.calinescu/) at Oxford University.
+We have written a number of research papers to present our work to the wider MAS community. Furthermore, we were also fortunate to gain the advice from eminent researchers in the space including [Michael Wooldridge](https://www.ox.ac.uk/news-and-events/find-an-expert/professor-michael-wooldridge) and [Anisoara Calinescu](https://www.cs.ox.ac.uk/people/ani.calinescu/) at Oxford University.
 
 We welcome the AI research community to contribute to the framework's further development and help us improve the role for machine learning, reinforcement learning and other AI approaches in the framework. We hope the MAS research community will help us improve the agent interactions (protocols, skills) and other framework primitives. Economists can help us implement additional mechanisms for multi-stakeholder agent economies. Developers of web3 tools like [Brownie](https://eth-brownie.readthedocs.io/en/stable/) and [Vyper](https://vyper.readthedocs.io/en/stable/) for instance, might help us integrate them with the framework. We invite everyone to contribute where they can do so!
 
@@ -66,13 +66,13 @@ We welcome the AI research community to contribute to the framework's further de
 
 ### AEA <-> AEA
 
-AEAs use the public internet for message transport. The [agent communication network](https://docs.fetch.ai/aea/acn/) allows AEAs to communicate knowing their cryptographic addresses alone. The ACN is a multi-tier messaging system with a peer-to-peer overlay network at its core. The peers maintain a [distributed hash table](https://en.wikipedia.org/wiki/Distributed_hash_table) that maps addresses to network addresses.
+AEAs use the public internet for message transport. The [agent communication network](https://stack.olas.network/open-aea/acn/) allows AEAs to communicate knowing their cryptographic addresses alone. The ACN is a multi-tier messaging system with a peer-to-peer overlay network at its core. The peers maintain a [distributed hash table](https://en.wikipedia.org/wiki/Distributed_hash_table) that maps addresses to network addresses.
 
 ![ACN](/images/acn.svg)
 
-The messages are part of a protocol for agent communication. The AEA framework allows developers to use existing protocols, create new protocols and share them with other developers via the [AEA registry](aea-registry.fetch.ai).
+The messages are part of a protocol for agent communication. The AEA framework allows developers to use existing protocols, create new protocols and share them with other developers via the [AEA registry](https://stack.olas.network/open-aea/registry/).
 
-There is no limit to the type of interactions AEAs can engage in. A common example is two AEAs engaging in [negotiation](https://docs.fetch.ai/aea/weather-skills/) which results in a transaction on a ledger.
+There is no limit to the type of interactions AEAs can engage in. A common example is two AEAs engaging in [negotiation](https://stack.olas.network/open-aea/demos/) which results in a transaction on a ledger.
 
 ### AEA <-> Server
 
@@ -153,4 +153,4 @@ As evident from the above list, the framework is **a product for both developers
 
 We hope you too will be part of a community of researchers and engineers working on the bleeding edge of technology in the fields of machine learning, MAS and DLTs.
 
-Now, why not get started and [build your first](https://docs.fetch.ai/aea/quickstart) AEA using our extensive documentation? And reach out to us on [Twitter](https://twitter.com/aea_dev), [GitHub - aea](https://github.com/fetchai/agents-aea/discussions), [GitHub - aea.dev](https://github.com/DavidMinarsch/aea-dev/discussions) and IRL.
+Now, why not get started and [build your first](https://stack.olas.network/open-aea/quickstart/) AEA using our extensive documentation? And reach out to us on [Twitter](https://twitter.com/aea_dev), [GitHub - aea](https://github.com/valory-xyz/open-aea), [GitHub - aea.dev](https://github.com/DavidMinarsch/aea-dev/discussions) and IRL.

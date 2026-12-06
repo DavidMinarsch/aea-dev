@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:map";
+
 $grid-breakpoints: (
   xs: 0,
   sm: 576px,
@@ -22,7 +25,7 @@ $black: #212529;
 // Links
 $link-color: $primary;
 $link-decoration: none;
-$link-hover-color: lighten($primary, 20%);
+$link-hover-color: color.adjust($primary, $lightness: 20%);
 $link-hover-decoration: underline;
 
 // Fonts
@@ -37,7 +40,7 @@ $paragraph-color: #333;
 
 $spacer: 1rem;
 $spacers: ();
-$spacers: map-merge(
+$spacers: map.merge(
   (
     0: 0,
     1: 10px,
