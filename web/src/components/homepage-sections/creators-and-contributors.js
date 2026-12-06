@@ -8,15 +8,17 @@ import {
   Text,
 } from "@chakra-ui/react"
 import * as React from "react"
-import { useQuery } from "react-query"
+import { useQuery } from "@tanstack/react-query"
 import TeamItem from "../team-item"
 
 const CreatorsAndContributorsSection = () => {
-  const { isLoading, error, data: rawData } = useQuery("creatorsData", () =>
-    fetch(
-      "https://api.github.com/repos/valory-xyz/open-aea/contributors"
-    ).then(res => res.json())
-  )
+  const { isPending, error, data: rawData } = useQuery({
+    queryKey: ["creatorsData"],
+    queryFn: () =>
+      fetch(
+        "https://api.github.com/repos/valory-xyz/open-aea/contributors"
+      ).then(res => res.json()),
+  })
 
   const data = rawData?.filter(item => item.id !== 49699333) // filter out dependabot
   const oaksproutItem = {
@@ -58,7 +60,7 @@ const CreatorsAndContributorsSection = () => {
               spacing={10}
               textAlign="center"
             >
-              {isLoading
+              {isPending
                 ? "Loading..."
                 : data?.map(item => <TeamItem key={item.id} item={item} />)}
               <TeamItem key={oaksproutItem.id} item={oaksproutItem} />

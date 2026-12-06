@@ -1,41 +1,44 @@
 const { createFilePath } = require(`gatsby-source-filesystem`);
 const path = require(`path`);
 
-exports.createPages = ({ actions, graphql }) => {
+exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
-  const blogPostTemplate = path.resolve(
-    'src/templates/blog-post.js'
-  );
+  const blogPostTemplate = path.resolve('src/templates/blog-post.js');
 
-  return graphql(`
+  const result = await graphql(`
     {
       allMdx {
         nodes {
+          id
           fields {
             slug
           }
-          frontmatter {
-            title
+          internal {
+            contentFilePath
           }
         }
       }
     }
-  `).then(result => {
-    if (result.errors) {
-      throw result.errors;
-    }
+  `);
 
-    const posts = result.data.allMdx.nodes;
+  if (result.errors) {
+    reporter.panicOnBuild('Error loading MDX result', result.errors);
+    return;
+  }
 
-    // create page for each mdx file
-    posts.forEach(post => {
-      createPage({
-        path: post.fields.slug,
-        component: blogPostTemplate,
-        context: {
-          slug: post.fields.slug,
-        },
-      });
+  const posts = result.data.allMdx.nodes;
+
+  // create a page for each mdx file
+  posts.forEach(node => {
+    createPage({
+      path: node.fields.slug,
+      // In gatsby-plugin-mdx v4+ the MDX body is rendered as the template's
+      // `children`, which requires appending the content file path.
+      component: `${blogPostTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
+      context: {
+        id: node.id,
+        slug: node.fields.slug,
+      },
     });
   });
 };

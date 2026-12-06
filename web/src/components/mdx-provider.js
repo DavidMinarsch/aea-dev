@@ -1,6 +1,6 @@
 import React from "react"
 import { MDXProvider as BaseMDXProvider } from "@mdx-js/react"
-import { Heading, ListItem, OrderedList, Text, UnorderedList } from "@chakra-ui/layout"
+import { Heading, ListItem, OrderedList, Text, UnorderedList } from "@chakra-ui/react"
 import MarkdownLink from './MarkdownLink'
 
 const MDXH2 = props => <Heading size='lg' mb={3} {...props} />

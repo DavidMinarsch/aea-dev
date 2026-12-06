@@ -1,32 +1,34 @@
-import { Box, Heading } from "@chakra-ui/layout"
+import { Box, Heading } from "@chakra-ui/react"
 import { graphql } from "gatsby"
-import Img from "gatsby-image"
-import { MDXRenderer } from "gatsby-plugin-mdx"
+import { GatsbyImage, getImage, getSrc } from "gatsby-plugin-image"
 import React from "react"
 import SEO from "../components/seo"
 
-const BlogPost = ({ data }) => {
-  const { frontmatter, body } = data.mdx
-  const imageFluid = frontmatter.image.childImageSharp.fluid
+const BlogPost = ({ data, children, pageContext }) => {
+  const { frontmatter } = data.mdx
+  const image = getImage(frontmatter.image)
+  const imageSrc = getSrc(frontmatter.image)
   return (
     <>
       <SEO
         title={frontmatter.title}
         description={frontmatter.excerpt}
-        image={imageFluid}
-        pathname={frontmatter.slug}
+        image={image ? { src: imageSrc, width: image.width, height: image.height } : null}
+        pathname={pageContext?.slug}
       />
-      <Box mb={6}>
-        <Img fluid={imageFluid} />
-      </Box>
+      {image && (
+        <Box mb={6}>
+          <GatsbyImage image={image} alt={frontmatter.title} />
+        </Box>
+      )}
       <Box maxW="52ch" mx="auto" my={12} px={6}>
         <Heading size="2xl" mb={6}>
           {frontmatter.title}
         </Heading>
         <Heading size="md" mb={6}>
-          {frontmatter.author} · {frontmatter.date}
+          {frontmatter.author} · {frontmatter.date}
         </Heading>
-        <MDXRenderer>{body}</MDXRenderer>
+        {children}
       </Box>
     </>
   )
@@ -35,18 +37,16 @@ const BlogPost = ({ data }) => {
 export default BlogPost
 
 export const query = graphql`
-  query PostsBySlug($slug: String!) {
-    mdx(fields: { slug: { eq: $slug } }) {
-      body
+  query PostById($id: String!) {
+    mdx(id: { eq: $id }) {
       frontmatter {
         title
         author
         excerpt
+        slug
         image {
           childImageSharp {
-            fluid(maxWidth: 1500, maxHeight: 500) {
-              ...GatsbyImageSharpFluid
-            }
+            gatsbyImageData(layout: CONSTRAINED, width: 1500, placeholder: BLURRED)
           }
         }
         date(formatString: "Do MMMM YYYY")

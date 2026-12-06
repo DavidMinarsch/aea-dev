@@ -1,6 +1,6 @@
-import Img from 'gatsby-image'
+import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import React from 'react';
-import {Center, SimpleGrid, Box, Heading, Text, Button} from '@chakra-ui/react'
+import { SimpleGrid, Box, Heading, Text, Button } from '@chakra-ui/react'
 import { graphql, Link, useStaticQuery } from 'gatsby';
 
 const BlogPosts = () => {
@@ -8,51 +8,54 @@ const BlogPosts = () => {
     query BlogPostsQuery {
       allMdx(
         limit: 3
-        sort: {fields: frontmatter___date}
-        filter: {frontmatter: {published: {eq: true}}}
-        ) {
-        edges {
-          node {
-            id
-            frontmatter {
-              title
-              author
-              excerpt
-              image {
-                childImageSharp {
-                  fluid(maxWidth: 400, maxHeight: 400) {
-                    ...GatsbyImageSharpFluid
-                  }
-                }
-              }
-              date(formatString: "Do MMMM YYYY")
-            }
+        sort: { frontmatter: { date: ASC } }
+        filter: { frontmatter: { published: { eq: true } } }
+      ) {
+        nodes {
+          id
+          fields {
             slug
           }
+          frontmatter {
+            title
+            author
+            excerpt
+            image {
+              childImageSharp {
+                gatsbyImageData(layout: CONSTRAINED, width: 400, placeholder: BLURRED)
+              }
+            }
+            date(formatString: "Do MMMM YYYY")
+          }
         }
-        }
-  }`)
-  
-  return ( <SimpleGrid mb={12} columns={{base: 1, sm: 2, md: 3}} spacing={10} maxW={1200} mx="auto" px={6}>
+      }
+    }
+  `)
+
+  return (<SimpleGrid mb={12} columns={{ base: 1, sm: 2, md: 3 }} spacing={10} maxW={1200} mx="auto" px={6}>
     {
-      data.allMdx.edges.map(
-        post =>
-        <Box key={post.node.id}>
-          <Link to={post.node.slug}>
-            <Box mb={3}>
-              {post?.node?.frontmatter?.image && <Img fluid={post?.node?.frontmatter?.image?.childImageSharp?.fluid} />}
+      data.allMdx.nodes.map(
+        node => {
+          const image = getImage(node?.frontmatter?.image)
+          return (
+            <Box key={node.id}>
+              <Link to={node.fields.slug}>
+                <Box mb={3}>
+                  {image && <GatsbyImage image={image} alt={node?.frontmatter.title} />}
+                </Box>
+              </Link>
+              <Box>
+                <Heading size="lg" mb={3}>{node.frontmatter.title}</Heading>
+                <Heading size="md" mb={3}>{node.frontmatter.author}</Heading>
+                <Text mb={6}>{node.frontmatter.excerpt}</Text>
+                <Button colorScheme="pink" as={Link} to={node.fields.slug}>Read Post</Button>
+              </Box>
             </Box>
-          </Link>
-          <Box>
-            <Heading size="lg" mb={3}>{post.node.frontmatter.title}</Heading>
-            <Heading size="md" mb={3}>{post.node.frontmatter.author}</Heading>
-            <Text mb={6}>{post.node.frontmatter.excerpt}</Text>
-            <Button colorScheme="pink" as={Link} to={post.node.slug}>Read Post</Button>
-          </Box>
-        </Box>
+          )
+        }
       )
     }
-</SimpleGrid> );
+  </SimpleGrid>);
 }
- 
+
 export default BlogPosts;
