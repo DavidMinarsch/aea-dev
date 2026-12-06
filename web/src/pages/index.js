@@ -22,7 +22,7 @@ import research2Image from "../images/research-2.jpg"
 import research3Image from "../images/research-3.jpg"
 
 import { FaTwitter } from "react-icons/fa"
-import { QueryClientProvider, QueryClient } from "react-query"
+import { QueryClientProvider, QueryClient } from "@tanstack/react-query"
 import { Link as GatsbyLink } from "gatsby"
 
 import BlogPosts from "../components/homepage-sections/blog-posts"
